@@ -543,9 +543,15 @@ function updateTextureUI() {
   const keys = Object.keys(textureCache).sort((a, b) => a.localeCompare(b));
   const panel = document.getElementById('texture-status');
   const list  = document.getElementById('texture-list');
-  if (keys.length === 0) { panel.style.display = 'none'; return; }
+  if (keys.length === 0) {
+    panel.style.display = 'none';
+    list.classList.remove('texture-scroll');
+    return;
+  }
   panel.style.display = 'block';
-  // NEW: entries are clickable; switched-off ones show ○ and are dimmed (like hidden scene-graph nodes).
+  // NEW: entries are clickable; switched-off ones show ○, are dimmed (like hidden scene-graph nodes).
+  // Additionally, a scrollbar appears on the right side when there are more than 10 entries.
+  list.classList.toggle('texture-scroll', keys.length >= 10); 
   list.innerHTML = keys.map(k => {
     const off = disabledTex.has(k);
     return `<span class="tex-entry${off ? ' hidden' : ''}" data-texkey="${k}" style="cursor:pointer;${off ? 'opacity:.35;' : ''}">` +
