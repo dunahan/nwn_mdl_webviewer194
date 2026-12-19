@@ -50,7 +50,7 @@ function applyTexToggles() {
       // Without a diffuse map the colour must not stay white (applyTexturesToScene sets it).
       if (!m.map && stash.map) {
         if (m.userData.texColor === undefined) m.userData.texColor = m.color.getHex();
-        m.color.set(0x888888);
+        m.color.set(nodeColor(o.userData.nodeData?.type));
       } else if (m.map && m.userData.texColor !== undefined) {
         m.color.set(0xffffff);
         delete m.userData.texColor;
