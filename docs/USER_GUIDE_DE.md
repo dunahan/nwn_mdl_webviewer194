@@ -2,7 +2,7 @@
 
 Diese Anleitung erklärt die Verwendung des **NWN MDL Viewers** für Neverwinter Nights 1: Enhanced Edition. Sie richtet sich an Anwender, die Modelle im Browser laden, ansehen und untersuchen möchten.
 
-> **Live-Version:** [dunahan.github.io/nwn_mdl_webviewer194](https://dunahan.github.io/nwn_mdl_webviewer194)
+> **Live-Version:** [dunahan.github.io/nwn_mdl_webviewer194](https://dunahan.github.io/nwn_mdl_webviewer194)  
 > **Projekt und Quellcode:** [github.com/dunahan/nwn_mdl_webviewer194](https://github.com/dunahan/nwn_mdl_webviewer194)
 
 Die Bilder in dieser Anleitung sind **Screenshots des tatsächlich laufenden NWN MDL Viewers**, die aus einer realen Anwendungssitzung stammen. Die Oberfläche ist auf den Screenshots auf Englisch eingestellt; bei Auswahl der deutschen Oberfläche können Beschriftungen entsprechend übersetzt sein. Die Aufnahmen zeigen konkrete Zustände und können sich bei späteren Programmversionen geringfügig unterscheiden.
