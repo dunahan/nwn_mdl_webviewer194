@@ -2,8 +2,8 @@
 
 Diese Anleitung erklärt die Verwendung des **NWN MDL Viewers** für Neverwinter Nights 1: Enhanced Edition. Sie richtet sich an Anwender, die Modelle im Browser laden, ansehen und untersuchen möchten.
 
-> **Live-Version:** [dunahan.github.io/nwn_mdl_webviewer](https://dunahan.github.io/nwn_mdl_webviewer/)  
-> **Projekt und Quellcode:** [github.com/dunahan/nwn_mdl_webviewer](https://github.com/dunahan/nwn_mdl_webviewer)
+> **Live-Version:** [dunahan.github.io/nwn_mdl_webviewer194](https://dunahan.github.io/nwn_mdl_webviewer194)
+> **Projekt und Quellcode:** [github.com/dunahan/nwn_mdl_webviewer194](https://github.com/dunahan/nwn_mdl_webviewer194)
 
 Die Bilder in dieser Anleitung sind **Screenshots des tatsächlich laufenden NWN MDL Viewers**, die aus einer realen Anwendungssitzung stammen. Die Oberfläche ist auf den Screenshots auf Englisch eingestellt; bei Auswahl der deutschen Oberfläche können Beschriftungen entsprechend übersetzt sein. Die Aufnahmen zeigen konkrete Zustände und können sich bei späteren Programmversionen geringfügig unterscheiden.
 
@@ -30,7 +30,7 @@ Die Bilder in dieser Anleitung sind **Screenshots des tatsächlich laufenden NWN
 
 Am einfachsten verwendest Du den Viewer direkt über GitHub Pages:
 
-1. Öffne [https://dunahan.github.io/nwn_mdl_webviewer/](https://dunahan.github.io/nwn_mdl_webviewer/).
+1. Öffne [https://dunahan.github.io/nwn_mdl_webviewer194](https://dunahan.github.io/nwn_mdl_webviewer194).
 2. Warte, bis die Oberfläche vollständig geladen ist.
 3. Ziehe eine `.mdl`-Datei auf die markierte Ablagefläche oder klicke dort, um Dateien auszuwählen.
 4. Füge möglichst auch die zum Modell gehörenden Texturen hinzu.
@@ -349,9 +349,9 @@ Unten im Viewer befindet sich die Statuszeile. Klicke auf das kleine Dreieck bzw
 
 ## Weiterführende Links
 
-- [Live Viewer](https://dunahan.github.io/nwn_mdl_webviewer/)
-- [GitHub Repository](https://github.com/dunahan/nwn_mdl_webviewer)
-- [Releases herunterladen](https://github.com/dunahan/nwn_mdl_webviewer/releases)
+- [Live Viewer](https://dunahan.github.io/nwn_mdl_webviewer194)
+- [GitHub Repository](https://github.com/dunahan/nwn_mdl_webviewer194)
+- [Releases herunterladen](https://github.com/dunahan/nwn_mdl_webviewer194/releases)
 - [Desktop-Version (Tauri)](https://github.com/dunahan/nwn_mdl_viewer_tauri)
 - [CleanModels EE](https://github.com/plenarius/cleanmodels)
 
