@@ -298,6 +298,8 @@ function parseNode(lines, start) {
     specular: [0, 0, 0],
     shininess: 1,
     render: 1,
+    shadow: 1,            // MDL-MESH-060/067: shadow or beaming != 0 -> casts a shadow, independent of render
+    beaming: 0,
     alpha: 1.0,
     selfIllumColor: null, // [r,g,b] or null — only for EFFECT nodes
     tilefade: 0,
@@ -357,6 +359,14 @@ function parseNode(lines, start) {
   function num(s) { const v = parseFloat(s); return isNaN(v) ? 0 : v; }
   // FIX: `parseInt(x) || default` made an explicit 0 unsettable (lightpriority 0, fadinglight 0).
   function intOr(s, def) { const v = parseInt(s); return isNaN(v) ? def : v; }
+  // MDL-ASCII-041: %d, else the words TRUE/FALSE, else the field keeps its value.
+  function engInt(s, def) {
+    const v = parseInt(s);
+    if (!isNaN(v)) return v;
+    if (/^true$/i.test(s || ''))  return 1;
+    if (/^false$/i.test(s || '')) return 0;
+    return def;
+  }
 
   let i = start + 1;
   while (i < lines.length) {
@@ -391,14 +401,7 @@ function parseNode(lines, start) {
     else if (k === 'shininess')         node.shininess = num(t[1]);
     else if (k === 'render') {
       if (node.type === 'emitter') node.renderMode = t[1] || '';
-      else {
-        // MDL-ASCII-041: %d, else TRUE/FALSE words, else the field keeps its value (default 1).
-        // Matters now that render 0 hides meshes: 'render yes' must not hide.
-        const rv = parseInt(t[1]);
-        if (!isNaN(rv)) node.render = rv;
-        else if (/^true$/i.test(t[1] || ''))  node.render = 1;
-        else if (/^false$/i.test(t[1] || '')) node.render = 0;
-      }
+      else node.render = engInt(t[1], node.render);
     }
     else if (k === 'alpha')             node.alpha = num(t[1]);
     // FIX (MDL-ASCII-070): 'setfillumcolor' (misspelling) is NOT read by the engine —
@@ -451,6 +454,8 @@ function parseNode(lines, start) {
     else if (k === 'lightpriority')                          node.lightPriority      = intOr(t[1], 5);
     else if (k === 'fadinglight')                            node.lightFadingLight   = intOr(t[1], 1);
     else if (k === 'shadow'        && node.type === 'light') node.lightShadow        = parseInt(t[1]) || 0;
+    else if (k === 'shadow')                                 node.shadow             = engInt(t[1], node.shadow);
+    else if (k === 'beaming')                                node.beaming            = engInt(t[1], node.beaming);
     else if (k === 'generateflare')                          node.lightGenerateFlare = parseInt(t[1]) || 0;
     else if (k === 'flareradius')                            node.lightFlareRadius   = num(t[1]);
     else if (k === 'verts') {
