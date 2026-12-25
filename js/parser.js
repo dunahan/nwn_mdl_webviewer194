@@ -10,6 +10,7 @@ function parseMDL(text) {
   const lines = rawLines.map(l => { const c = l.indexOf('#'); return c >= 0 ? l.substring(0, c) : l; });
 
   const model = { name: '', supermodel: '', classification: 'unknown', nodes: [], animCount: 0, animations: [] };
+  const animNames = new Set();   // lower-case names of the animations kept so far
   let i = 0;
 
   function tok(idx) {
@@ -37,8 +38,16 @@ function parseMDL(text) {
         i++;
       }
     } else if (k === 'newanim') {
-      model.animCount++;
       const animName = t[1] || '';
+      // MDL-ASCII-062: the engine plays the first animation of a name (case-insensitive);
+      // later ones never play. Parse the block to stay in sync, but do not keep it.
+      const dup = animNames.has(animName.toLowerCase());
+      if (dup) {
+        if (typeof logInfoI18n === 'function') logInfoI18n('anim_duplicate_name', { name: animName });
+      } else {
+        animNames.add(animName.toLowerCase());
+        model.animCount++;
+      }
       // Read length and transtime from the next lines
       let length = 0, transtime = 0;
       const peek = Math.min(i + 4, lines.length);
@@ -56,7 +65,7 @@ function parseMDL(text) {
           const result = parseFullAnimNode(lines, i);
           anim.nodes[result.name] = result.data;
           // Rest pose from first animation (time=0)
-          if (model.animCount === 1 && (
+          if (!dup && model.animCount === 1 && (
               result.data.oriKeys.length > 0 ||
               result.data.posKeys.length > 0 ||
               result.data.scaleKeys.length > 0)) {
@@ -75,10 +84,11 @@ function parseMDL(text) {
         }
         i++;
       }
-      model.animations.push(anim);
+      if (!dup) model.animations.push(anim);
     }
     i++;
   }
+  model.animCount = model.animations.length;
 
   const _nodeNameCounts = new Map();
   for (const node of model.nodes) {

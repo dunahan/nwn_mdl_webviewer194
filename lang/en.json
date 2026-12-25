@@ -189,6 +189,7 @@
   "nd_lt_no": "no",
   "err_theme_load": "Theme error: {msg}",
   "err_theme_variables": "Field \"variables\" missing.",
+  "anim_duplicate_name": "Animation \"{name}\" found more than once — the first one is kept.",
   "log_em_init": "[Emitter] \"{name}\" initialised",
   "log_em_init_pending": " (texture pending: \"{tex}\")",
   "log_em_tex_pending": "(texture pending: \"{tex}\")",

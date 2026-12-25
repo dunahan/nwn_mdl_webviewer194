@@ -189,6 +189,7 @@
   "nd_lt_no": "nein",
   "err_theme_load": "Theme-Fehler: {msg}",
   "err_theme_variables": "Feld \"variables\" fehlt.",
+  "anim_duplicate_name": "Gleichnamige Animation \"{name}\" gefunden — die erste Animation bleibt bestehen.",
   "log_em_init": "[Emitter] \"{name}\" initialisiert",
   "log_em_init_pending": " (Textur ausstehend: \"{tex}\")",
   "log_em_tex_pending": "(Textur ausstehend: \"{tex}\")",
