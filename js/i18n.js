@@ -5,9 +5,9 @@
 
 // ─────────────────────────────────────────────
 //  i18n — Internationalisation
-//  - Beide Kernsprachen (en/de) sind eingebettet → funktioniert auch lokal (file://)
-//  - Weitere Sprachen per ?lang=fr laden (benötigt HTTP-Server oder GitHub Pages)
-//  - Sprachumschalter-Dropdown in der Sidebar
+//  - Both core languages ​​(en/de) are embedded → works locally as well (file://)
+//  - Additional languages ​​can be loaded via ?lang=fr (requires an HTTP server or GitHub Pages)
+//  - Language-switcher dropdown in the sidebar
 // ─────────────────────────────────────────────
 
 const I18N_BUNDLE = {
@@ -172,6 +172,7 @@ const I18N_BUNDLE = {
     log_em_tex_pending:   '(texture pending: "{tex}")',
     log_em_lightning_static: ' [lightning, static beam]',
     // multipart msg
+    anim_duplicate_name:  'Animation "{name}" found more than once — the first one is kept.',
     log_multi_part:       'Multi-Part assembly: "{part}" merged into "{base}"',
     log_char_part:        'Character assembly: "{part}" merged into "{base}"',
     log_char_assembly:    'Multi-Part model loading...',
@@ -401,6 +402,7 @@ const I18N_BUNDLE = {
     log_em_error:         '[Emitter] "{name}" Fehler: {msg}',
     log_em_tex_pending:   '(Textur ausstehend: "{tex}")',
     // multipart msg
+    anim_duplicate_name:  'leichnamige Animation "{name}" gefunden — die erste Animation bleibt bestehen.',
     log_multi_part:       'Multi-Part-Assembly: "{part}" → "{base}" zusammengeführt',
     log_char_part:        'Charakter-Assembly: "{part}" → "{base}" zusammengeführt',
     log_char_assembly:    'Multi-Part Modell wird geladen...',
